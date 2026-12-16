@@ -164,12 +164,28 @@ footer{padding:36px 0 56px;color:var(--himmea);font-size:14px}
   <p class="sub">Sovellus ladataan suoraan täältä. Google Play ei salli tekstiviestejä lukevaa hälytyssovellusta.</p>
   <ol class="asennus">
     <li><h3>Lataa APK puhelimella</h3><p>Avaa <a href="https://github.com/Raevuja/majakka/releases/latest">uusin julkaisu</a> ja lataa <code>.apk</code>-tiedosto.</p></li>
-    <li><h3>Salli asennus</h3><p>Avaa ladattu tiedosto. Android pyytää lupaa asentaa tästä lähteestä: salli se tälle selaimelle tai tiedostonhallinnalle.</p></li>
+    <li><h3>Salli asennus</h3><p>Avaa ladattu tiedosto. Android pyytää lupaa asentaa tästä lähteestä: salli se tälle selaimelle tai tiedostonhallinnalle. Jos asennus estetään, katso <a href="#playprotect">Play Protect -ohje</a>.</p></li>
     <li><h3>Myönnä luvat</h3><p>Asetukset → Luvat ja luotettavuus: tekstiviestit, ilmoitukset, koko ruudun hälytys, näyttö muiden sovellusten päällä ja akunsäästön ohitus.</p></li>
     <li><h3>Lisää hälytysnumerot</h3><p>Numerot, joista hälytysviestit tulevat. Ilman numeroita sovellus ei hälytä.</p></li>
     <li><h3>Lisää omat yksiköt ja asema</h3><p>Yksikkötunnukset korostusta varten ja oman paloaseman osoite Asemalle-painiketta varten.</p></li>
     <li><h3>Testaa</h3><p>Asetukset → Testaus → <b>Testaa hälytys</b>. Kokeile myös puhelin äänettömällä ja näyttö lukittuna.</p></li>
   </ol>
+
+  <div id="playprotect" style="scroll-margin-top:80px;margin:28px 0">
+    <h3>Jos Play Protect estää asennuksen</h3>
+    <p>Osa puhelimista näyttää ilmoituksen <b>"Sovellus estetty laitteen suojaamiseksi"</b>. Siinä voi lukea nimen sijaan <code>fi.vpk.halytys.MajakkaSovellus</code> ja näkyä Androidin oletuskuvake. Google estää näin selaimesta ladatut sovellukset, jotka pyytävät lupaa vastaanottaa tekstiviestejä. Majakka tarvitsee luvan tunnistaakseen hälytysviestit, ja se reagoi vain lisäämiesi numeroiden viesteihin.</p>
+    <p>Tee näin vain, kun olet ladannut tiedoston tältä sivulta tai <a href="https://github.com/Raevuja/majakka/releases">julkaisusivulta</a>:</p>
+    <ol class="asennus">
+      <li><h3>Sulje ilmoitus</h3><p>Paina <b>OK</b>.</p></li>
+      <li><h3>Kytke tarkistus hetkeksi pois</h3><p>Play Kauppa → profiilikuvake oikeassa yläkulmassa → <b>Play Protect</b> → ratas ⚙ → kytke <b>sovellusten tarkistus Play Protectilla</b> pois (sanamuoto voi vaihdella).</p></li>
+      <li><h3>Asenna</h3><p>Avaa ladattu <code>.apk</code> uudelleen Lataukset-kansiosta ja asenna.</p></li>
+      <li><h3>Kytke tarkistus heti takaisin</h3><p>Samasta paikasta. Kun tarkistus on pois päältä, puhelin ei tarkista mitään sovelluksia.</p></li>
+    </ol>
+    <p><b>Samsung:</b> jos asennuksen estää <b>Automaattinen esto</b>, kytke se hetkeksi pois: Asetukset → Turvallisuus ja tietosuoja → Automaattinen esto. Kytke takaisin asennuksen jälkeen.</p>
+    <p><b>"Rajoitettu asetus":</b> jos tekstiviestilupaa ei voi myöntää, avaa puhelimen Asetukset → Sovellukset → Majakka → ⋮ → <b>Salli rajoitetut asetukset</b> ja myönnä lupa uudelleen.</p>
+    <p>Sama esto voi tulla vastaan myös päivityksessä. Toimi silloin samoin.</p>
+  </div>
+
   <div class="varoitus">
     <b>Valmistajien akunsäästö.</b> Jotkin puhelimet (esim. Samsung, Xiaomi, OnePlus) sulkevat taustasovelluksia. Salli Majakalle rajoittamaton akunkäyttö ja automaattinen käynnistys, jos puhelimessasi on sellainen asetus.
   </div>
