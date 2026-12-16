@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majakka – hälytyssovellus vapaaehtoiselle palokunnalle ja meripelastukselle</title>
+<meta name="description" content="Android-sovellus, joka tunnistaa hälytystekstiviestin, hälyttää äänettömän tilan läpi ja näyttää tehtävän tiedot selkeästi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 280 280'%3E%3Ccircle cx='180' cy='180' r='140' fill='%2314151A'/%3E%3Cpath fill='%23F2762B' d='M180 80l-24 32h48z'/%3E%3Cpath fill='%23F9A03F' d='M156 112h48v34h-48z'/%3E%3Cpath fill='%23E8E8EC' d='M162 155h36l10 111h-56z'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0E0F12;--pinta:#16171B;--pinta2:#1E1F24;--reuna:#2C2E34;--teksti:#E8E8EC;--himmea:#9A9CA3;--oranssi:#F2762B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--teksti);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--oranssi)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,15,18,.94);border-bottom:1px solid var(--reuna)}
+nav .w{display:flex;align-items:center;gap:20px;height:60px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;color:var(--teksti);text-decoration:none;margin-right:auto}
+nav .logo svg{width:34px;height:34px}
+nav a.l{color:var(--himmea);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--teksti)}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+.sub{color:var(--himmea);max-width:620px}
+section{padding:72px 0;border-bottom:1px solid var(--reuna)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p{margin:18px 0 28px;color:var(--himmea);font-size:19px}
+.hero b{color:var(--teksti)}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:600;text-decoration:none;margin:0 8px 8px 0}
+.btn.p{background:var(--oranssi);color:#1A1A1A}
+.btn.s{border:1px solid var(--reuna);color:var(--teksti)}
+.pienet{font-size:14px;color:var(--himmea);margin-top:8px}
+.puh{background:#000;border:8px solid #2A2C32;border-radius:34px;overflow:hidden;width:100%;max-width:270px;margin:0 auto}
+.puh img{display:block;width:100%;height:auto}
+.pari{display:flex;gap:16px;justify-content:center;align-items:flex-start}
+.pari .puh:last-child{margin-top:48px}
+.askeleet{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px;counter-reset:a}
+.askel{background:var(--pinta);border:1px solid var(--reuna);border-radius:14px;padding:20px;position:relative}
+.askel svg{width:40px;height:40px;stroke:var(--oranssi);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.askel p{color:var(--himmea);font-size:15px}
+.luokat{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.luokka{display:flex;align-items:center;gap:12px;border:1px solid var(--reuna);border-radius:12px;padding:10px 16px 10px 10px}
+.luokka i{font-style:normal;font-weight:800;font-size:24px;width:46px;height:46px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#0E0F12}
+.rivi{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:56px}
+.rivi:nth-of-type(even) .kuvat{order:-1}
+.rivi ul{list-style:none;margin-top:14px}
+.rivi li{padding:6px 0 6px 26px;position:relative;color:var(--himmea)}
+.rivi li::before{content:"";position:absolute;left:4px;top:16px;width:9px;height:9px;border-radius:3px;background:var(--oranssi)}
+ol.asennus{list-style:none;counter-reset:n;margin-top:28px}
+ol.asennus li{counter-increment:n;background:var(--pinta);border:1px solid var(--reuna);border-radius:14px;padding:18px 20px 18px 72px;position:relative;margin-bottom:12px}
+ol.asennus li::before{content:counter(n);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:9px;background:var(--oranssi);color:#1A1A1A;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.asennus p{color:var(--himmea);font-size:15px}
+details{background:var(--pinta);border:1px solid var(--reuna);border-radius:12px;padding:14px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--himmea);margin-top:8px;font-size:15px}
+.varoitus{border:1px solid var(--oranssi);border-radius:14px;padding:18px 20px;margin-top:28px;background:#1C140E}
+footer{padding:36px 0 56px;color:var(--himmea);font-size:14px}
+@media(max-width:860px){
+ .hero,.rivi{grid-template-columns:1fr}
+ .rivi:nth-of-type(even) .kuvat{order:0}
+ .askeleet{grid-template-columns:1fr 1fr}
+ nav a.l{display:none}
+}
+@media(max-width:480px){.askeleet{grid-template-columns:1fr}.pari{gap:8px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+  <a class="logo" href="#">
+    <svg viewBox="40 40 280 280" aria-hidden="true"><circle cx="180" cy="180" r="140" fill="#14151A"/><g transform="translate(40,30)"><path fill="#2A5CE0" fill-opacity=".45" d="M140 99L262 78v30zM140 99L18 78v30z"/><path fill="#F2762B" d="M140 50l-24 32h48z"/><path fill="#F9A03F" d="M116 82h48v34h-48z"/><circle cx="140" cy="99" r="8" fill="#FFE3B3"/><path fill="#E8E8EC" d="M110 116h60v9h-60zM122 125h36l10 111h-56z"/><path fill="#F2762B" d="M119.7 150h40.6l1.8 20h-44.2zM115.6 196h48.8l1.6 18h-52z"/><path fill="#2C2E34" d="M134 216h12v20h-12zM104 236h72v14h-72z"/></g></svg>
+    MAJAKKA
+  </a>
+  <a class="l" href="#toiminta">Näin se toimii</a>
+  <a class="l" href="#ominaisuudet">Ominaisuudet</a>
+  <a class="l" href="#asennus">Asennus</a>
+  <a class="l" href="#kysymykset">Kysymykset</a>
+</div></nav>
+
+<section><div class="w hero">
+  <div>
+    <h1>Digitaalinen<br>piippari.</h1>
+    <p>Majakka tunnistaa hälytystekstiviestin, <b>hälyttää äänettömän tilan läpi</b> ja näyttää tehtävän tiedot yhdellä silmäyksellä. Tehty vapaaehtoiselle palokunnalle ja meripelastukselle.</p>
+    <a class="btn p" href="https://github.com/Raevuja/majakka-julkaisut/releases/latest">Lataa Androidille</a>
+    <a class="btn s" href="#asennus">Asennusohje</a>
+    <div class="pienet">Android 8.0 tai uudempi · ilmainen · ei mainoksia eikä tiliä</div>
+  </div>
+  <div class="pari">
+    <div class="puh"><img src="img/halytysikkuna.webp" width="540" height="1104" alt="Koko ruudun hälytysikkuna"></div>
+    <div class="puh"><img src="img/halytys_b.webp" width="540" height="1104" alt="Hälytyssivu: tehtävä 402, luokka B, osoite ja yksiköt"></div>
+  </div>
+</div></section>
+
+<section id="toiminta"><div class="w">
+  <h2>Näin se toimii</h2>
+  <p class="sub">Ei palvelinta eikä rekisteröitymistä. Sovellus reagoi vain niistä numeroista tuleviin viesteihin, jotka itse lisäät.</p>
+  <div class="askeleet">
+    <div class="askel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Viesti saapuu</h3><p>Hälytyskeskuksen tekstiviesti lisätystä numerosta.</p></div>
+    <div class="askel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4M3 8l1-3M21 8l-1-3"/></svg><h3>Hälytys soi</h3><p>Koko ruutu ja ääni, myös puhelimen ollessa äänettömällä.</p></div>
+    <div class="askel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 00-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Tiedot esiin</h3><p>Tehtävä, kiireellisyys, osoite kartalle ja hälytetyt yksiköt.</p></div>
+    <div class="askel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><h3>Kuittaa</h3><p>Oma pikavastaus yhdellä napautuksella: SMS, WhatsApp, Telegram tai Signal.</p></div>
+  </div>
+
+  <h3 style="margin-top:44px">Kiireellisyys näkyy värinä</h3>
+  <p class="sub">Hälytyssivun yläosa sävyttyy luokan mukaan.</p>
+  <div class="luokat">
+    <div class="luokka"><i style="background:#E5484D">A</i> Kiireellisin</div>
+    <div class="luokka"><i style="background:#F2762B">B</i> Kiireellinen</div>
+    <div class="luokka"><i style="background:#E0A63A">C</i> Vähemmän kiireellinen</div>
+    <div class="luokka"><i style="background:#3EA471">D</i> Kiireetön</div>
+    <div class="luokka"><i style="background:#83858C">N</i> Ei luokiteltu, esim. valmiustehtävät</div>
+  </div>
+</div></section>
+
+<section id="ominaisuudet"><div class="w">
+  <h2>Ominaisuudet</h2>
+  <p class="sub">Kuvat ovat sovelluksesta, tiedot keksittyä esimerkkidataa.</p>
+
+  <div class="rivi">
+    <div>
+      <h3>Omat yksiköt erottuvat</h3>
+      <p class="sub">Lisää omat tunnuksesi, niin ne näkyvät täytettyinä.</p>
+      <ul>
+        <li>Tunnistus koko tunnuksen mukaan, ei samankaltaisiin</li>
+        <li>Halutessasi näytetään vain omat yksiköt</li>
+        <li>Pitkäkin lista mahtuu ruudulle ilman rullausta</li>
+      </ul>
+    </div>
+    <div class="kuvat pari">
+      <div class="puh"><img src="img/halytys_a.webp" width="540" height="1104" alt="Luokan A hälytys, omat yksiköt korostettuina" loading="lazy"></div>
+      <div class="puh"><img src="img/asetukset_yksikot.webp" width="540" height="1104" alt="Korostettujen yksiköiden asetukset" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="rivi">
+    <div>
+      <h3>Osoite suoraan kartalle</h3>
+      <p class="sub">Karttapainike avaa kohteen puhelimen karttasovelluksessa.</p>
+      <ul>
+        <li>Katuosoitteet, risteykset, koordinaatit ja ratakilometrit</li>
+        <li>Meripelastuksen viesteille oma tunnistus</li>
+        <li>Asemalle-painike, kun olet kaukana omalta asemaltasi</li>
+        <li>Sää hälytysosoitteella</li>
+      </ul>
+    </div>
+    <div class="kuvat"><div class="puh"><img src="img/meri.webp" width="540" height="1104" alt="Meripelastushälytys" loading="lazy"></div></div>
+  </div>
+
+  <div class="rivi">
+    <div>
+      <h3>Keikat talteen ja työkalut mukana</h3>
+      <p class="sub">Aiemmat hälytykset säilyvät puhelimessa, ja ne voi viedä tiedostoksi.</p>
+      <ul>
+        <li>Vesty, vesihuollon hallintatyökalu, ja muistutus keskeneräisestä keikasta</li>
+        <li>Pikalinkit PTJ-käsikirjaan ja TOKEVAan</li>
+        <li>Kotinäytön widget hälytystilalle: äänetön, hiljainen tai normaali</li>
+      </ul>
+    </div>
+    <div class="kuvat pari">
+      <div class="puh"><img src="img/lista.webp" width="540" height="1104" alt="Aiemmat keikat" loading="lazy"></div>
+      <div class="puh"><img src="img/vesty.webp" width="540" height="1104" alt="Vesty-vesihuoltotyökalu" loading="lazy"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="asennus"><div class="w">
+  <h2>Asennus ja käyttöönotto</h2>
+  <p class="sub">Sovellus ladataan suoraan täältä. Google Play ei salli tekstiviestejä lukevaa hälytyssovellusta.</p>
+  <ol class="asennus">
+    <li><h3>Lataa APK puhelimella</h3><p>Avaa <a href="https://github.com/Raevuja/majakka-julkaisut/releases/latest">uusin julkaisu</a> ja lataa <code>.apk</code>-tiedosto.</p></li>
+    <li><h3>Salli asennus</h3><p>Avaa ladattu tiedosto. Android pyytää lupaa asentaa tästä lähteestä: salli se tälle selaimelle tai tiedostonhallinnalle.</p></li>
+    <li><h3>Myönnä luvat</h3><p>Asetukset → Luvat ja luotettavuus: tekstiviestit, ilmoitukset, koko ruudun hälytys, näyttö muiden sovellusten päällä ja akunsäästön ohitus.</p></li>
+    <li><h3>Lisää hälytysnumerot</h3><p>Numerot, joista hälytysviestit tulevat. Ilman numeroita sovellus ei hälytä.</p></li>
+    <li><h3>Lisää omat yksiköt ja asema</h3><p>Yksikkötunnukset korostusta varten ja oman paloaseman osoite Asemalle-painiketta varten.</p></li>
+    <li><h3>Testaa</h3><p>Asetukset → Testaus → <b>Testaa hälytys</b>. Kokeile myös puhelin äänettömällä ja näyttö lukittuna.</p></li>
+  </ol>
+  <div class="varoitus">
+    <b>Valmistajien akunsäästö.</b> Jotkin puhelimet (esim. Samsung, Xiaomi, OnePlus) sulkevat taustasovelluksia. Salli Majakalle rajoittamaton akunkäyttö ja automaattinen käynnistys, jos puhelimessasi on sellainen asetus.
+  </div>
+</div></section>
+
+<section id="kysymykset"><div class="w">
+  <h2>Usein kysyttyä</h2>
+  <details><summary>Toimiiko ilman nettiä?</summary><p>Kyllä. Hälytys perustuu tekstiviestiin. Nettiä tarvitaan vain säähän, karttaan, ratakilometreihin ja päivitystarkistukseen.</p></details>
+  <details><summary>Lähettääkö sovellus tietojani jonnekin?</summary><p>Tiedot pysyvät puhelimessa. Ulos lähtee tietoa vain toiminnoissa, joita itse käytät (sää, kartta, pikavastaus), sekä kerran vuorokaudessa uuden version tarkistus GitHubista. Ks. <a href="tietosuoja.html">tietosuojaseloste</a>.</p></details>
+  <details><summary>Miten päivitän?</summary><p>Sovellus ilmoittaa uudesta versiosta. Lataa uusi APK ja asenna se vanhan päälle: asetukset ja historia säilyvät.</p></details>
+  <details><summary>Onko iPhonelle versiota?</summary><p>Ei. iOS ei anna sovelluksen lukea tekstiviestejä.</p></details>
+  <div class="varoitus">
+    <b>Tärkeää.</b> Majakka on vapaaehtoisen tekemä apuväline, ei virallinen hälytysjärjestelmä. Viestin tai puhelimen ongelma voi estää hälytyksen, joten älä käytä sitä ainoana hälytyskeinona.
+  </div>
+</div></section>
+
+<footer><div class="w">
+  Majakka · <a href="tietosuoja.html">Tietosuojaseloste</a> · <a href="https://github.com/Raevuja/majakka-julkaisut/releases">Kaikki versiot</a>
+</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#0E0F12; --pinta:#16171B; --reuna:#2C2E34;
+    --teksti:#E8E8EC; --himmea:#83858C; --oranssi:#F2762B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:18px 16px 40px;background:var(--bg);color:var(--teksti);
+       font-family:-apple-system,"Roboto","Noto Sans",sans-serif;font-size:16px;line-height:1.55}
+  h1{font-size:22px;margin:0 0 4px}
+  h2{font-size:17px;color:var(--oranssi);margin:26px 0 8px;border-bottom:1px solid var(--reuna);padding-bottom:5px}
+  p{margin:8px 0}
+  ul{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  .dim{color:var(--himmea);font-size:14px}
+  .kortti{background:var(--pinta);border:1px solid var(--reuna);border-radius:10px;padding:12px 14px;margin:10px 0}
+  strong{color:#fff}
+  th,td{text-align:left;vertical-align:top;padding:4px 8px 4px 0}
+  th{color:var(--himmea);font-weight:600}
+</style>
+</head>
+<body>
+
+<h1>Tietosuojaseloste</h1>
+<p class="dim">Majakka-sovellus (aiemmin VPK-hälytys). Päivitetty 8.12.2026.</p>
+
+<div class="kortti">
+Majakka on vapaaehtoisen palokunnan ja meripelastuksen käyttöön tehty ei-kaupallinen sovellus.
+Sovellus toimii <strong>kokonaan laitteella</strong>: sillä ei ole käyttäjätiliä eikä
+omaa palvelinta, eikä se kerää tietoja markkinointiin tai analytiikkaan.
+</div>
+
+<h2>1. Mitä tietoja käsitellään</h2>
+<ul>
+  <li>Saapuvien hälytysviestien <strong>lähettäjänumero ja sisältö</strong> (osoite, tehtäväkoodi, yksiköt).</li>
+  <li>Itse asettamasi <strong>hälytysnumerot, korostetut yksiköt ja pikavastaukset</strong>.</li>
+  <li>Itse asettamasi <strong>oman paloaseman osoite</strong> (ja siihen liittyvät koordinaatit).</li>
+  <li>Laitteesi <strong>sijainti hälytyksen sattuessa</strong> — vain väliaikaisesti muistissa, ei tallenneta.</li>
+  <li><strong>Hälytyshistoria (arkisto)</strong> ja siihen tekemäsi muistiinpanot.</li>
+  <li>Valittu hälytysääni, värinä ja lähetysasetukset.</li>
+</ul>
+
+<h2>2. Missä tiedot säilytetään</h2>
+<p>Kaikki edellä mainittu tallennetaan <strong>vain tämän laitteen sisäiseen muistiin</strong>
+(sovelluksen omat asetukset). Tietoja ei lähetetä sovelluksen kehittäjälle eikä
+kolmansille osapuolille lukuun ottamatta kohdassa 3 mainittuja toimintoja.</p>
+
+<h2>3. Milloin tietoja lähetetään ulos</h2>
+<p>Vain kun itse käytät kyseistä toimintoa:</p>
+<table>
+  <tr><th>Toiminto</th><th>Mitä lähetetään ja minne</th></tr>
+  <tr><td>Sää</td><td>Hälytysosoite muunnetaan koordinaateiksi ja lähetetään Open-Meteo-sääpalveluun.</td></tr>
+  <tr><td>Kartta</td><td>Osoite/koordinaatit avataan valitsemassasi karttasovelluksessa.</td></tr>
+  <tr><td>Pikavastaus</td><td>Kirjoittamasi viesti lähetetään valitsemaasi kanavaan (SMS/WhatsApp/Telegram/Signal) sinun vahvistuksellasi.</td></tr>
+  <tr><td>Ratakilometri</td><td>Radan tiedot lähetetään Väyläviraston avoimeen paikannuspalveluun koordinaattien saamiseksi.</td></tr>
+</table>
+<p class="dim">Nämä palvelut ovat kolmansien osapuolten ylläpitämiä ja niillä on omat tietosuojakäytäntönsä.</p>
+<p><strong>Päivitystarkistus:</strong> kerran vuorokaudessa sovellus kysyy GitHubista uusimman version numeron
+ja ilmoittaa, jos uusi versio on ladattavissa. Tarkistuksessa ei lähetetä mitään tietoja; GitHub näkee vain
+laitteen IP-osoitteen kuten minkä tahansa verkkosivun haussa. Tarkistuksen voi kytkeä pois
+(Asetukset → Tietoa ja ohjeet → Ilmoita uusista versioista).</p>
+
+<h2>4. Käyttöoikeudet ja niiden peruste</h2>
+<ul>
+  <li><strong>Viestien vastaanotto</strong> — hälytysviestien tunnistamiseen.</li>
+  <li><strong>Ilmoitukset ja koko ruudun hälytys</strong> — hälytyksen näyttämiseen, myös lukitusnäytöllä.</li>
+  <li><strong>Näytä muiden sovellusten päällä</strong> — jotta hälytys avautuu vaikka käytät toista sovellusta.</li>
+  <li><strong>Taustapalvelu ja akunsäästön ohitus</strong> — jotta hälytys ei viivästy eikä ääni katkea.</li>
+  <li><strong>Internet</strong> — sää- ja ratapaikannuspalveluihin sekä päivitystarkistukseen.</li>
+  <li><strong>Sijainti</strong> — kun hälytys saapuu, sovellus hakee <strong>yhden tarkan sijainnin</strong>
+      (GPS) ja käyttää sitä vain sen päättämiseen, näytetäänkö Asemalle-painike, kun olet
+      asetettua etäisyyttä kauempana omalta asemaltasi. Sijaintia <strong>ei seurata jatkuvasti</strong>,
+      sitä ei tallenneta eikä lähetetä minnekään — tieto jää vain hetkellisesti laitteen muistiin.
+      Asemalle-painikkeen etäisyysrajan voit määrittää Asetuksista.</li>
+  <li><strong>Värinä</strong> — hälytyksen värinään.</li>
+</ul>
+
+<h2>5. Tietosuoja lukitusnäytöllä</h2>
+<p>Automaattinen hälytysilmoitus näyttää lukitusnäytöllä vain <strong>tehtäväkoodin ja
+kiireellisyysluokan</strong> — ei osoitetta eikä yksiköitä. Täydet tiedot näkyvät vasta
+kun avaat sovelluksen.</p>
+
+<h2>6. Säilytysaika ja tietojen poisto</h2>
+<p>Tiedot säilyvät laitteella kunnes poistat ne. Voit nollata arkiston sovelluksesta,
+ja kaikki tiedot poistuvat kun <strong>poistat sovelluksen</strong>. Arkiston voi myös
+viedä ja tuoda tiedostona omaan käyttöösi.</p>
+<p>Sijaintitietoja ei tallenneta lainkaan — ne ovat vain hetkellisesti muistissa
+hälytyksen käsittelyn ajan, eikä niitä viedä mihinkään.</p>
+
+<h2>7. Ei seurantaa</h2>
+<p>Sovellus ei sisällä mainoksia, analytiikkaa eikä seurantatyökaluja, eikä myy tai
+luovuta tietoja eteenpäin.</p>
+
+<h2>8. Yhteystiedot</h2>
+<p>Sovelluksen kehittäjä ja rekisterinpitäjä:<br>
+<strong>Janne Raevuori</strong><br>
+janne.raevuori@tuusulanvpk.fi</p>
+
+<p class="dim">Tämä seloste kuvaa sovelluksen todellista toimintaa selkokielisesti.
+Kehittäjä vastaa selosteen ajantasaisuudesta.</p>
+
+</body>
+</html>
